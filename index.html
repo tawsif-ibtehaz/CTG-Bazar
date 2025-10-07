@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CTG Bazar - Premium Technology Products</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fadeInLeft {
+      animation: fadeInLeft 1s ease-out;
+    }
+
+    .animate-fadeInRight {
+      animation: fadeInRight 1s ease-out;
+    }
+
+    .animate-slideDown {
+      animation: slideDown 0.3s ease-out;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-slate-50">
+  <nav id="navbar" class="fixed top-0 w-full bg-white/95 backdrop-blur-md shadow-sm z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center space-x-2">
+          <svg class="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+          </svg>
+          <span class="text-2xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
+            CTG Bazar
+          </span>
+        </div>
+
+        <div class="hidden md:flex space-x-8">
+          <a href="#home" class="text-slate-700 hover:text-emerald-600 transition-colors duration-200 font-medium">Home</a>
+          <a href="#products" class="text-slate-700 hover:text-emerald-600 transition-colors duration-200 font-medium">Products</a>
+          <a href="#reviews" class="text-slate-700 hover:text-emerald-600 transition-colors duration-200 font-medium">Reviews</a>
+          <a href="#contact" class="text-slate-700 hover:text-emerald-600 transition-colors duration-200 font-medium">Contact</a>
+        </div>
+
+        <button id="menuToggle" class="md:hidden text-slate-700 hover:text-emerald-600 transition-colors">
+          <svg id="menuIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-200 animate-slideDown">
+      <div class="px-4 py-4 space-y-3">
+        <a href="#home" class="block px-4 py-2 text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-lg transition-colors">Home</a>
+        <a href="#products" class="block px-4 py-2 text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-lg transition-colors">Products</a>
+        <a href="#reviews" class="block px-4 py-2 text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-lg transition-colors">Reviews</a>
+        <a href="#contact" class="block px-4 py-2 text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-lg transition-colors">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <section id="home" class="pt-16 min-h-screen flex items-center bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-8 animate-fadeInLeft">
+          <h1 class="text-5xl md:text-6xl font-bold text-slate-900 leading-tight">
+            Elevate Your Tech
+            <span class="block bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
+              Experience
+            </span>
+          </h1>
+          <p class="text-xl text-slate-600 leading-relaxed">
+            Discover premium technology products designed for those who demand excellence. Innovation meets elegance in every device.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#products" class="group px-8 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-xl font-semibold hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center justify-center space-x-2">
+              <span>Explore Products</span>
+              <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="px-8 py-4 bg-white text-slate-700 rounded-xl font-semibold hover:shadow-xl hover:scale-105 transition-all duration-300 border-2 border-slate-200">
+              Get in Touch
+            </a>
+          </div>
+        </div>
+        <div class="relative animate-fadeInRight">
+          <div class="absolute inset-0 bg-gradient-to-r from-emerald-400 to-teal-400 rounded-3xl blur-3xl opacity-20 animate-pulse"></div>
+          <img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Premium Tech Products" class="relative rounded-3xl shadow-2xl w-full h-auto object-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 space-y-4">
+        <h2 class="text-4xl md:text-5xl font-bold text-slate-900">Featured Products</h2>
+        <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+          Handpicked selection of cutting-edge technology to enhance your digital lifestyle
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="group bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-slate-100 hover:border-emerald-200 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-64">
+            <img src="https://images.pexels.com/photos/8000618/pexels-photo-8000618.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Wireless Elite Earbuds" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <button class="absolute top-4 right-4 p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-emerald-600 hover:text-white transition-colors duration-300">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-6 space-y-4">
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">Wireless Elite Earbuds</h3>
+            <p class="text-slate-600 leading-relaxed">Premium sound quality with active noise cancellation</p>
+            <div class="flex items-center justify-between pt-4">
+              <span class="text-2xl font-bold text-emerald-600">$199</span>
+              <button class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-slate-100 hover:border-emerald-200 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-64">
+            <img src="https://images.pexels.com/photos/437037/pexels-photo-437037.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Smart Watch Pro" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <button class="absolute top-4 right-4 p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-emerald-600 hover:text-white transition-colors duration-300">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-6 space-y-4">
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">Smart Watch Pro</h3>
+            <p class="text-slate-600 leading-relaxed">Fitness tracking meets elegant design</p>
+            <div class="flex items-center justify-between pt-4">
+              <span class="text-2xl font-bold text-emerald-600">$349</span>
+              <button class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-slate-100 hover:border-emerald-200 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-64">
+            <img src="https://images.pexels.com/photos/1194713/pexels-photo-1194713.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mechanical Keyboard" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <button class="absolute top-4 right-4 p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-emerald-600 hover:text-white transition-colors duration-300">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-6 space-y-4">
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">Mechanical Keyboard</h3>
+            <p class="text-slate-600 leading-relaxed">RGB backlit with custom switches</p>
+            <div class="flex items-center justify-between pt-4">
+              <span class="text-2xl font-bold text-emerald-600">$159</span>
+              <button class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-slate-100 hover:border-emerald-200 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-64">
+            <img src="https://images.pexels.com/photos/4144923/pexels-photo-4144923.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Ultra HD Webcam" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <button class="absolute top-4 right-4 p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-emerald-600 hover:text-white transition-colors duration-300">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-6 space-y-4">
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">Ultra HD Webcam</h3>
+            <p class="text-slate-600 leading-relaxed">4K video with advanced autofocus</p>
+            <div class="flex items-center justify-between pt-4">
+              <span class="text-2xl font-bold text-emerald-600">$129</span>
+              <button class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-slate-100 hover:border-emerald-200 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-64">
+            <img src="https://images.pexels.com/photos/2115257/pexels-photo-2115257.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Gaming Mouse Elite" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <button class="absolute top-4 right-4 p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-emerald-600 hover:text-white transition-colors duration-300">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-6 space-y-4">
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">Gaming Mouse Elite</h3>
+            <p class="text-slate-600 leading-relaxed">Precision sensor with 20,000 DPI</p>
+            <div class="flex items-center justify-between pt-4">
+              <span class="text-2xl font-bold text-emerald-600">$89</span>
+              <button class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-slate-100 hover:border-emerald-200 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-64">
+            <img src="https://images.pexels.com/photos/4792509/pexels-photo-4792509.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Portable SSD 2TB" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <button class="absolute top-4 right-4 p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-emerald-600 hover:text-white transition-colors duration-300">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-6 space-y-4">
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">Portable SSD 2TB</h3>
+            <p class="text-slate-600 leading-relaxed">Lightning-fast storage on the go</p>
+            <div class="flex items-center justify-between pt-4">
+              <span class="text-2xl font-bold text-emerald-600">$249</span>
+              <button class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-slate-100 hover:border-emerald-200 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-64">
+            <img src="https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Studio Headphones" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <button class="absolute top-4 right-4 p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-emerald-600 hover:text-white transition-colors duration-300">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-6 space-y-4">
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">Studio Headphones</h3>
+            <p class="text-slate-600 leading-relaxed">Professional-grade audio monitoring</p>
+            <div class="flex items-center justify-between pt-4">
+              <span class="text-2xl font-bold text-emerald-600">$299</span>
+              <button class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-slate-100 hover:border-emerald-200 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-64">
+            <img src="https://images.pexels.com/photos/4792505/pexels-photo-4792505.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Wireless Charger" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <button class="absolute top-4 right-4 p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-emerald-600 hover:text-white transition-colors duration-300">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-6 space-y-4">
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">Wireless Charger</h3>
+            <p class="text-slate-600 leading-relaxed">Fast charging for all devices</p>
+            <div class="flex items-center justify-between pt-4">
+              <span class="text-2xl font-bold text-emerald-600">$49</span>
+              <button class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-slate-100 hover:border-emerald-200 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-64">
+            <img src="https://images.pexels.com/photos/4009599/pexels-photo-4009599.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Smart Display Hub" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <button class="absolute top-4 right-4 p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-emerald-600 hover:text-white transition-colors duration-300">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="p-6 space-y-4">
+            <h3 class="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">Smart Display Hub</h3>
+            <p class="text-slate-600 leading-relaxed">Control your home with voice commands</p>
+            <div class="flex items-center justify-between pt-4">
+              <span class="text-2xl font-bold text-emerald-600">$179</span>
+              <button class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="py-20 bg-gradient-to-br from-slate-50 to-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 space-y-4">
+        <h2 class="text-4xl md:text-5xl font-bold text-slate-900">Customer Reviews</h2>
+        <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+          Real experiences from our valued customers around the world
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-8 space-y-6 hover:-translate-y-2">
+          <div class="flex items-center space-x-4">
+            <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Sarah Johnson" class="w-16 h-16 rounded-full object-cover ring-4 ring-emerald-100">
+            <div>
+              <h4 class="font-bold text-slate-900 text-lg">Sarah Johnson</h4>
+              <div class="flex space-x-1 mt-1">
+                <svg class="w-5 h-5 fill-amber-400 text-amber-400" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg class="w-5 h-5 fill-amber-400 text-amber-400" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg class="w-5 h-5 fill-amber-400 text-amber-400" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg class="w-5 h-5 fill-amber-400 text-amber-400" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg class="w-5 h-5 fill-amber-400 text-amber-400" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <p class="text-slate-600 leading-relaxed italic">"Absolutely amazing quality! The wireless earbuds exceeded my expectations. Crystal clear sound and perfect fit."</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-8 space-y-6 hover:-translate-y-2">
+          <div class="flex items-center space-x-4">
+            <img src="https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Michael Chen" class="w-16 h-16 rounded-full object-cover ring-4 ring-emerald-100">
+            <div>
+              <h4 class="font-bold text-slate-900 text-lg">Michael Chen</h4>
+              <div class="flex space-x-1 mt-1">
+                <svg class="w-5 h-5 fill-amber-400 text-amber-400" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg class="w-5 h-5 fill-amber-400 text-amber-400" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg class="w-5 h-5 fill-amber-400 text-amber-400" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg class="w-5 h-5 fill-amber-400 text-amber-400" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg class="w-5 h-5 fill-amber-400 text-amber-400" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <p class="text-slate-600 leading-relaxed italic">"The smart watch has transformed my fitness routine. Battery life is incredible and the features are top-notch."</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-8 space-y-6 hover:-translate-y-2">
+          <div class="flex items-center space-x-4">
+            <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Samanta" class="w-16 h-16 rounded-full object-cover ring-4 ring-emerald-100">
+            <div>
+              <h4 class="font-bold text-slate-900 text-lg">Samanta</h4>
+              <div class="flex space-x-1 mt-1">
+                <svg class="w-5 h-5 fill-amber-400 text-amber-400" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg class="w-5 h-5 fill-amber-400 text-amber-400" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg class="w-5 h-5 fill-amber-400 text-amber-400" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg class="w-5 h-5 fill-amber-400 text-amber-400" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg class="w-5 h-5 fill-amber-400 text-amber-400" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <p class="text-slate-600 leading-relaxed italic">"Fast shipping and excellent customer service. The mechanical keyboard is a dream to type on every single day."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-gradient-to-r from-emerald-600 to-teal-600 relative overflow-hidden">
+    <div class="absolute inset-0 bg-black/10"></div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-8">
+      <h2 class="text-4xl md:text-5xl font-bold text-white">Join Our Tech Community</h2>
+      <p class="text-xl text-emerald-50 leading-relaxed max-w-2xl mx-auto">
+        Subscribe to get exclusive deals, early access to new products, and expert tech tips delivered to your inbox every week.
+      </p>
+      <form id="newsletterForm" class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+        <input type="email" placeholder="Enter your email" class="flex-1 px-6 py-4 rounded-xl text-slate-900 focus:outline-none focus:ring-4 focus:ring-emerald-300 transition-all" required>
+        <button type="submit" class="px-8 py-4 bg-white text-emerald-600 rounded-xl font-semibold hover:shadow-2xl hover:scale-105 transition-all duration-300 flex items-center justify-center space-x-2">
+          <span>Subscribe</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 space-y-4">
+        <h2 class="text-4xl md:text-5xl font-bold text-slate-900">Get in Touch</h2>
+        <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+          Have questions? We're here to help you find the perfect tech solution
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-12">
+        <div class="space-y-8">
+          <div class="flex items-start space-x-4 p-6 bg-slate-50 rounded-xl hover:shadow-lg transition-shadow">
+            <div class="p-3 bg-emerald-100 rounded-lg">
+              <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-lg mb-2">Visit Us</h4>
+              <p class="text-slate-600">123 Innovation Drive, Tech Valley, CA 94025</p>
+            </div>
+          </div>
+
+          <div class="flex items-start space-x-4 p-6 bg-slate-50 rounded-xl hover:shadow-lg transition-shadow">
+            <div class="p-3 bg-emerald-100 rounded-lg">
+              <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-lg mb-2">Email Us</h4>
+              <p class="text-slate-600">support@CTG Bazar.com</p>
+            </div>
+          </div>
+
+          <div class="flex items-start space-x-4 p-6 bg-slate-50 rounded-xl hover:shadow-lg transition-shadow">
+            <div class="p-3 bg-emerald-100 rounded-lg">
+              <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-lg mb-2">Call Us</h4>
+              <p class="text-slate-600">+1 (555) 123-4567</p>
+            </div>
+          </div>
+        </div>
+
+        <form id="contactForm" class="space-y-6 bg-slate-50 p-8 rounded-2xl shadow-lg">
+          <div>
+            <label for="name" class="block text-sm font-semibold text-slate-700 mb-2">Your Name</label>
+            <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all" placeholder="John Doe" required>
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-semibold text-slate-700 mb-2">Your Email</label>
+            <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all" placeholder="john@example.com" required>
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm font-semibold text-slate-700 mb-2">Your Message</label>
+            <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all resize-none" placeholder="Tell us how we can help you..." required></textarea>
+          </div>
+
+          <button type="submit" class="w-full px-8 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-xl font-semibold hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center justify-center space-x-2">
+            <span>Send Message</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-slate-900 text-slate-300 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <div class="space-y-4">
+          <div class="flex items-center space-x-2">
+            <svg class="w-6 h-6 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+            <span class="text-xl font-bold text-white">CTG Bazar</span>
+          </div>
+          <p class="text-slate-400 leading-relaxed">
+            Your trusted destination for premium technology products and exceptional customer service.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-4 text-lg">Quick Links</h4>
+          <div class="space-y-2">
+            <a href="#home" class="block hover:text-emerald-400 transition-colors">Home</a>
+            <a href="#products" class="block hover:text-emerald-400 transition-colors">Products</a>
+            <a href="#reviews" class="block hover:text-emerald-400 transition-colors">Reviews</a>
+            <a href="#contact" class="block hover:text-emerald-400 transition-colors">Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-4 text-lg">Connect With Us</h4>
+          <div class="flex space-x-4">
+            <a href="#" class="p-3 bg-slate-800 rounded-lg hover:bg-emerald-600 transition-colors duration-300">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+            <a href="#" class="p-3 bg-slate-800 rounded-lg hover:bg-emerald-600 transition-colors duration-300">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+              </svg>
+            </a>
+            <a href="#" class="p-3 bg-slate-800 rounded-lg hover:bg-emerald-600 transition-colors duration-300">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800 pt-8 text-center text-slate-400">
+        <p>&copy; 2025 CTG Bazar. All rights reserved. Crafted with passion for technology enthusiasts.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    const closeIcon = document.getElementById('closeIcon');
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      menuIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    });
+
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      });
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you for your message! We will get back to you soon.');
+      e.target.reset();
+    });
+
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you for subscribing!');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
